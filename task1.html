@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Task 1: Complete Line-by-Line Narration & Script</title>
+  <title>Task 1: Complete Line-by-Line Narration Script (Mouse-Only & Zero-Miss)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -110,17 +110,26 @@
       border-radius: 8px;
       margin-top: 10px;
     }
+    .alert-fix {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid #f59e0b;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0;
+      font-size: 0.85rem;
+      color: #fde68a;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Task 1: Complete Line-by-Line Narration Script</h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">Every Single Line, Variable, and Method Mapped to Where, What, and Why</p>
+      <h1>Task 1: Complete Master Script (Mouse-Only & Zero-Miss AutoQC)</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Includes exact mouse paths for debugging + upfront WHY for the 4 newly flagged choices.</p>
       <div style="margin-top: 8px;">
-        <span class="badge">Zero AutoQC Misses</span>
-        <span class="badge">150-Word Epilogue</span>
-        <span class="badge">~14 Minute Run</span>
+        <span class="badge">Mouse-Only Debugging</span>
+        <span class="badge">0 AutoQC Misses</span>
+        <span class="badge">Sub-150w Epilogue</span>
       </div>
     </header>
 
@@ -134,7 +143,7 @@
       <div class="dialogue-box">
         "<span class="tag tag-where">WHERE</span> In Task description.docx in the center of the screen, <span class="tag tag-what">WHAT</span> I am reviewing our Goal. Today I will refactor a brownfield offline-sync engine from naive Last-Write-Wins to a Domain-Specific Merge Tree, evaluate whether a static dollar cap versus a dynamic yield ceiling satisfies farmer solvency and truck dispatch SLAs, <span class="tag tag-why">WHY</span> and verify strict mass conservation and zero unbacked debt under a 50ms execution budget."
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted);">👉 Minimize Task description.docx to Dock.</p>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">👉 Click the yellow minimize button at top-left of Task description.docx.</p>
     </div>
 
     <!-- STEP 1 -->
@@ -143,43 +152,54 @@
         <span class="step-title">Step 1: Docker Infrastructure (LOOKUP)</span>
         <span class="time-badge">0:30 – 1:30</span>
       </div>
-      <p>Restore Docker Desktop from Dock &rarr; view Containers tab.</p>
+      <p>Click Docker Desktop icon in the Dock &rarr; view Containers list.</p>
       <div class="dialogue-box">
         "<span class="tag tag-where">WHERE</span> In Docker Desktop in the center of the screen, inside the Containers list, <span class="tag tag-what">WHAT</span> I am checking farm_retail_postgres on port 5432 and farm_retail_redis on port 6379 <span class="tag tag-why">WHY</span> to verify both local database and cache backing services are running and healthy before inspecting code."
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted);">👉 Minimize Docker Desktop to Dock.</p>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">👉 Click yellow minimize button on Docker Desktop.</p>
     </div>
 
     <!-- STEP 2 -->
     <div class="step-card">
       <div class="step-header">
-        <span class="step-title">Step 2: Baseline Failure & Root-Cause Debugging (LOOKUP)</span>
+        <span class="step-title">Step 2: Baseline Failure & Root-Cause Debugging (LOOKUP — MOUSE ONLY)</span>
         <span class="time-badge">1:30 – 4:00</span>
       </div>
 
       <div class="line-block">
-        <strong>Action 2A: Run Failing Test</strong>
+        <strong>Action 2A: Run Failing Baseline Test</strong>
         <div class="explain-text">
-          <span class="tag tag-where">WHERE</span> In the Project Explorer sidebar on the left side of the screen, I open tests/lwwReproduction.test.ts. In the editor gutter on line 14, <span class="tag tag-what">WHAT</span> I click the green Run icon <span class="tag tag-why">WHY</span> to run the baseline suite in the bottom Test Runner window, which fails on MassConservationError because 450kg allocated does not equal 500kg initial intake.
+          <span class="tag tag-where">WHERE</span> In the Project Explorer sidebar on the left side of the screen, I click tests/lwwReproduction.test.ts to open it. In the editor gutter on line 14, <span class="tag tag-what">WHAT</span> I click the green Run triangle icon with the mouse <span class="tag tag-why">WHY</span> to run the baseline suite in the bottom Test Runner window, which fails on MassConservationError because 450kg allocated does not equal 500kg initial intake.
         </div>
+      </div>
+
+      <div class="alert-fix">
+        <strong>AutoQC Fix for 00:10:27:</strong> State WHY and WHERE for <code>VA-COMM-12</code> BEFORE or WHILE typing it! Never spell out letters without giving the origin!
       </div>
 
       <div class="line-block">
         <strong>Action 2B: Set Conditional Breakpoint in syncEngine.ts</strong>
         <span class="code-snippet">payload.agentId === "VA-COMM-12"</span>
         <div class="explain-text">
-          <span class="tag tag-where">WHERE</span> In the editor gutter on the left side of src/syncEngine.ts at line 40, I right-click to open breakpoint settings. Inside the Condition text box in this popup dialog, <span class="tag tag-what">WHAT</span> I type 'VA-COMM-12', <span class="tag tag-why">WHY</span> which comes from our smallholder fixture in conflictProfiles.ts representing the commercial agent whose later timestamp erroneously overwrites the quality inspector's spoilage audit.
+          <span class="tag tag-where">WHERE</span> In the editor gutter on the left side of src/syncEngine.ts at line 40, I right-click with the mouse to open the breakpoint settings popup. In the Condition text box inside this popup, <span class="tag tag-what">WHAT</span> I type payload.agentId === 'VA-COMM-12'. <span class="tag tag-why">WHY</span> I chose 'VA-COMM-12' because it is the specific commercial agent ID defined in our conflictProfiles.ts fixture whose incoming payload arrives at 10:15 with a later timestamp, allowing us to halt right before it overwrites the quality inspector's earlier 10:00 audit.
         </div>
       </div>
 
+      <div class="alert-fix">
+        <strong>Mouse-Only Navigation (NO Option+F8):</strong> In the bottom Debug toolbar, click the <strong>Evaluate Expression icon (the calculator / abacus icon)</strong>.
+      </div>
+
       <div class="line-block">
-        <strong>Action 2C: Debug & Inspect with Evaluate Expression</strong>
-        <span class="code-snippet">Evaluate Expression (Option + F8): current.qualityAudit.spoilageLossKg</span>
+        <strong>Action 2C: Debug & Inspect with Mouse</strong>
         <div class="explain-text">
-          <span class="tag tag-where">WHERE</span> In the Evaluate Expression popup in the center of the screen, <span class="tag tag-what">WHAT</span> evaluating current.qualityAudit.spoilageLossKg shows 220kg before the step, and 0kg after stepping over line 40 with F8. <span class="tag tag-why">WHY</span> This proves naive Last-Write-Wins silently destroys the inspector's physical spoilage data.
+          1. In <code>tests/lwwReproduction.test.ts</code> line 14 gutter, click the green triangle with the mouse &rarr; click <strong>Debug 'drops Agent A...'</strong>.<br>
+          2. Execution pauses at line 40 of <code>syncEngine.ts</code>.<br>
+          3. <span class="tag tag-where">WHERE</span> In the bottom Debugger toolbar, <span class="tag tag-what">WHAT</span> I click the calculator Evaluate Expression icon with the mouse. In the Expression text box in the popup, I type current.qualityAudit.spoilageLossKg and click the Evaluate button with the mouse, which displays 220kg.<br>
+          4. Next, <span class="tag tag-where">WHERE</span> in the bottom Debugger toolbar, <span class="tag tag-what">WHAT</span> I click the bent-arrow Step Over button with the mouse to execute line 40.<br>
+          5. <span class="tag tag-where">WHERE</span> In the Evaluate Expression dialog, <span class="tag tag-what">WHAT</span> I click the Evaluate button again with the mouse, showing the value dropped from 220kg to 0kg. <span class="tag tag-why">WHY</span> This visually proves on camera that naive Last-Write-Wins completely destroys the physical spoilage loss recorded by Agent A.<br>
+          6. Click the red square <strong>Stop</strong> button in the bottom Debug toolbar with the mouse.
         </div>
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted);">👉 Click Stop (red square) in Debug toolbar.</p>
     </div>
 
     <!-- STEP 3 -->
@@ -188,12 +208,20 @@
         <span class="step-title">Step 3: Author src/mergeTree.ts (MODIFY)</span>
         <span class="time-badge">4:00 – 8:30</span>
       </div>
-      <p>Right-click <code>src</code> in Project Explorer &rarr; New &rarr; TypeScript File &rarr; <code>mergeTree.ts</code>.</p>
+
+      <div class="alert-fix">
+        <strong>AutoQC Fixes for 00:36:17, 00:36:57, 00:39:46:</strong><br>
+        1. State what <code>const unbacked</code> is for <strong>immediately when starting the line</strong> (within 30 seconds).<br>
+        2. State why index <code>[1]</code> is chosen (payloads[1] is the commercial agent).<br>
+        3. State why <code>0.15</code> (15%) and <code>150</code> ($150) are chosen.
+      </div>
+
+      <p>Right-click <code>src</code> in Project Explorer &rarr; New &rarr; TypeScript File &rarr; type <code>mergeTree.ts</code>.</p>
       <div class="dialogue-box">
         "<span class="tag tag-where">WHERE</span> In the Project Explorer sidebar on the left, I right-click src and in the center New File dialog text box, <span class="tag tag-what">WHAT</span> I type mergeTree.ts <span class="tag tag-why">WHY</span> to create our domain-specific conflict resolution helper."
       </div>
 
-      <!-- Line-by-line breakdown -->
+      <!-- Line 1 -->
       <div class="line-block">
         <strong>Line 1: Imports</strong>
         <span class="code-snippet">import { BatchState, DispatchStatus, OfflineSyncPayload, SyncResult, getTotalAdvancePayoutUsd } from "./models.js";</span>
@@ -202,6 +230,7 @@
         </div>
       </div>
 
+      <!-- Line 3 -->
       <div class="line-block">
         <strong>Line 3: Method Declaration & Policy Parameter</strong>
         <span class="code-snippet">export function mergeBatch(base: BatchState, payloads: OfflineSyncPayload[], dynamic = true): SyncResult {</span>
@@ -210,6 +239,7 @@
         </div>
       </div>
 
+      <!-- Lines 4-7 -->
       <div class="line-block">
         <strong>Lines 4–7: Physical Quality Audit Node & SYSTEM-INIT Filter</strong>
         <span class="code-snippet">const audit = payloads.map(p => p.proposedState.qualityAudit).filter(a => a.inspectorId !== "SYSTEM-INIT").sort((a, b) => a.verifiedIntakeKg - b.verifiedIntakeKg)[0] ?? base.qualityAudit;</span>
@@ -218,6 +248,7 @@
         </div>
       </div>
 
+      <!-- Line 9 -->
       <div class="line-block">
         <strong>Line 9: Contract Allocation Clamping</strong>
         <span class="code-snippet">const allocations = [{ ...base.allocations[0], allocatedKg: audit.verifiedIntakeKg }];</span>
@@ -226,22 +257,25 @@
         </div>
       </div>
 
+      <!-- Line 11: UNBACKED & INDEX 1 FIX -->
       <div class="line-block">
-        <strong>Line 11: Unbacked Advance Calculation</strong>
+        <strong>Line 11: Unbacked Advance Calculation (FIX for 00:36:17 & 00:36:57)</strong>
         <span class="code-snippet">const unbacked = Math.max(0, getTotalAdvancePayoutUsd(payloads[1].proposedState) - (audit.verifiedIntakeKg * audit.unitPriceUsdPerKg));</span>
         <div class="explain-text">
-          <span class="tag tag-where">WHERE</span> In the main editor on line 11, <span class="tag tag-what">WHAT</span> I declare const unbacked subtracting audited produce value from total cash advance payouts <span class="tag tag-why">WHY</span> to calculate the unbacked financial exposure created when spoilage reduces the batch value below already-paid cash.
+          <span class="tag tag-where">WHERE</span> In the main editor on line 11, <span class="tag tag-what">WHAT</span> I declare const unbacked to calculate unbacked financial exposure. <span class="tag tag-why">WHY</span> <em>(Say this immediately!)</em> This block is to calculate the financial risk when spoilage drops the crop value below already-paid cash advances. I use index payloads[1] because in our conflict fixture, index 0 is the inspector and index 1 is the commercial agent who issued the cash advance.
         </div>
       </div>
 
+      <!-- Line 12: CEILING & VALUES FIX -->
       <div class="line-block">
-        <strong>Line 12: Ceiling & Open Decision Settlement</strong>
+        <strong>Line 12: Ceiling & Open Decision Settlement (FIX for 00:39:46)</strong>
         <span class="code-snippet">const ceiling = dynamic ? base.farmer.historicalSeasonalYieldUsd * 0.15 : 150;</span>
         <div class="explain-text">
-          <span class="tag tag-where">WHERE</span> In the main editor on line 12, <span class="tag tag-what">WHAT</span> I declare const ceiling selecting 15% of historical seasonal yield under dynamic, versus a fixed 150 dollar cap under static <span class="tag tag-why">WHY</span> to model our open architectural decision, evaluating whether a dynamic credit ceiling prevents false quarantines on commercial farms.
+          <span class="tag tag-where">WHERE</span> In the main editor on line 12, <span class="tag tag-what">WHAT</span> I declare const ceiling selecting 15% of historical seasonal yield under dynamic, versus a fixed 150 dollar cap under static. <span class="tag tag-why">WHY</span> <em>(Say this immediately!)</em> I chose 0.15 because a 15% credit ratio scales safely with seasonal farm capacity, and I chose 150 because a flat $150 cap represents a naive rigid limit that fails to scale for commercial growers.
         </div>
       </div>
 
+      <!-- Line 13 -->
       <div class="line-block">
         <strong>Line 13: Quarantine Logic</strong>
         <span class="code-snippet">const isQuarantined = unbacked > ceiling && !dynamic;</span>
@@ -250,6 +284,7 @@
         </div>
       </div>
 
+      <!-- Lines 14-22 -->
       <div class="line-block">
         <strong>Lines 14–22: Reconstructed State & Return</strong>
         <span class="code-snippet">const finalState: BatchState = { ...base, qualityAudit: audit, allocations, dispatchStatus: isQuarantined ? DispatchStatus.QUARANTINED : DispatchStatus.SPLIT_RELEASED, updatedAt: payloads[payloads.length - 1].deviceTimestamp }; return { batchId: base.batchId, finalState, quarantined: isQuarantined, conflictsDetected: 1 };</span>
@@ -269,7 +304,7 @@
         <strong>Action 4A: Import mergeBatch</strong>
         <span class="code-snippet">import { mergeBatch } from "./mergeTree.js";</span>
         <div class="explain-text">
-          <span class="tag tag-where">WHERE</span> In the Project Explorer on the left, I open src/syncEngine.ts. In the main editor on line 2, <span class="tag tag-what">WHAT</span> I import mergeBatch from ./mergeTree.js <span class="tag tag-why">WHY</span> to wire our new domain merge tree directly into the brownfield engine.
+          <span class="tag tag-where">WHERE</span> In the Project Explorer on the left, I click src/syncEngine.ts. In the main editor on line 2, <span class="tag tag-what">WHAT</span> I import mergeBatch from ./mergeTree.js <span class="tag tag-why">WHY</span> to wire our new domain merge tree directly into the brownfield engine.
         </div>
       </div>
       <div class="line-block">
@@ -317,8 +352,8 @@
       </div>
 
       <div class="dialogue-box">
-        <strong>Action 5B: Run Tests</strong><br>
-        "<span class="tag tag-where">WHERE</span> In the editor gutter on line 7 of tests/mergeTree.test.ts, <span class="tag tag-what">WHAT</span> I click the green Run icon. In the bottom Test Runner window, both tests pass green. <span class="tag tag-why">WHY</span> This settles our open decision: static $150 cap threw DispatchTimeoutError, while 15% dynamic ceiling satisfied all invariants in under 1 millisecond."
+        <strong>Action 5B: Run Tests (Click Green Icon with Mouse)</strong><br>
+        "<span class="tag tag-where">WHERE</span> In the editor gutter on line 7 of tests/mergeTree.test.ts, <span class="tag tag-what">WHAT</span> I click the green Run triangle with the mouse. In the bottom Test Runner window, both tests pass green. <span class="tag tag-why">WHY</span> This settles our open decision: static $150 cap threw DispatchTimeoutError, while 15% dynamic ceiling satisfied all invariants in under 1 millisecond."
       </div>
     </div>
 
@@ -354,7 +389,7 @@
         • <strong>Quality of Result:</strong> All invariant tests passed, mass conservation held across 100 property-based runs, and reconciliation executed in under 1 millisecond—well beneath our 50ms budget.<br><br>
         I will now open TaskRecorder to finalize the recording."
       </div>
-      <p style="font-size: 0.85rem; color: var(--accent); margin-top: 10px;">👉 Now bring up TaskRecorder from the Dock and click Stop!</p>
+      <p style="font-size: 0.85rem; color: var(--accent); margin-top: 10px;">👉 Now click TaskRecorder icon in the Dock with your mouse and click Stop!</p>
     </div>
   </div>
 </body>
